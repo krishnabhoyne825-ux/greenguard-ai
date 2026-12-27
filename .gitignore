@@ -1,0 +1,14 @@
+.venv/
+.venv-ai/
+venv/
+__pycache__/
+*.pyc
+dataset/
+.env
+.DS_Store
+app_backup.py
+index_backup.html
+prediction_history.json
+
+static/uploads/*
+!static/uploads/.gitkeep

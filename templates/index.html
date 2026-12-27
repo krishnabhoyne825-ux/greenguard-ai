@@ -1,0 +1,1760 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GreenGuard AI | Plant Intelligence</title>
+
+<style>
+:root {
+    --bg: #09140f;
+    --sidebar: #0d1d15;
+    --card: #12241a;
+    --card2: #172d20;
+    --green: #35d477;
+    --green2: #8beaac;
+    --text: #eff9f1;
+    --muted: #91a99a;
+    --border: #263c2e;
+    --red: #ff7777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+}
+
+button, input {
+    font: inherit;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 25px 16px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 5px 10px 30px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    background: #1d5434;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.brand span {
+    color: var(--green);
+}
+
+.nav-title {
+    color: #668573;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin: 22px 12px 10px;
+}
+
+.nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 13px;
+    margin: 4px 0;
+    color: #a9c0b0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.nav-item:hover {
+    background: #1a3323;
+    color: white;
+}
+
+.nav-item.active {
+    color: var(--green);
+    background: #1a3b27;
+    font-weight: 700;
+}
+
+.nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: 35px;
+    padding: 15px;
+    background: #142a1c;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.sidebar-bottom small {
+    color: var(--muted);
+}
+
+.online-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 28px 35px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.topbar h2 {
+    font-size: 22px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status {
+    padding: 10px 14px;
+    background: #153c26;
+    color: var(--green2);
+    border: 1px solid #285b3a;
+    border-radius: 30px;
+    font-size: 11px;
+}
+
+.profile {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: #25563a;
+    font-weight: bold;
+}
+
+/* PAGE SYSTEM */
+
+.page {
+    display: none;
+    animation: appear .3s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HERO */
+
+.hero {
+    background:
+        radial-gradient(circle at 85% 15%, #398c4d55, transparent 35%),
+        linear-gradient(115deg, #153d28, #1c5834);
+    border: 1px solid #326746;
+    padding: 35px;
+    border-radius: 19px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-label {
+    color: #a3edba;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(24px, 3vw, 34px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #c6dfce;
+    line-height: 1.8;
+    font-size: 13px;
+    max-width: 620px;
+}
+
+.hero-btn {
+    margin-top: 23px;
+    background: var(--green);
+    color: #092012;
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 55px;
+    top: 30px;
+    font-size: 100px;
+    opacity: .18;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.stat-icon {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.stat small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat h2 {
+    font-size: 25px;
+    margin-top: 9px;
+}
+
+.stat .green {
+    color: var(--green);
+}
+
+/* GRID AND CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    min-width: 0;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.section-heading {
+    margin: 8px 0 20px;
+}
+
+.section-heading h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* UPLOAD */
+
+.upload-area {
+    border: 2px dashed #386a49;
+    background: #10241a;
+    border-radius: 14px;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 22px;
+    transition: .2s;
+}
+
+.upload-area.dragover {
+    border-color: var(--green);
+    background: #193a25;
+}
+
+.upload-icon {
+    font-size: 43px;
+    margin-bottom: 14px;
+}
+
+.file-input {
+    display: none;
+}
+
+.choose-btn {
+    display: inline-block;
+    padding: 11px 20px;
+    background: #286b40;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-top: 17px;
+}
+
+.file-name {
+    margin-top: 12px;
+    color: var(--green2);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.preview {
+    display: none;
+    max-width: 100%;
+    max-height: 230px;
+    object-fit: contain;
+    margin: 20px auto 0;
+    border-radius: 12px;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: #092012;
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 17px;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    background: #6ce99b;
+}
+
+.primary-btn:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+/* RESULT */
+
+.result-card {
+    margin-top: 22px;
+    padding: 20px;
+    background: #173222;
+    border: 1px solid #326a42;
+    border-radius: 13px;
+}
+
+.result-image {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-top: 14px;
+    background: #0b1b11;
+}
+
+.prediction-name {
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--green2);
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.health-status {
+    display: inline-block;
+    background: #1b5933;
+    color: #a7f0bb;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 11px;
+}
+
+.health-status.disease {
+    background: #522c26;
+    color: #ffb5a6;
+}
+
+.confidence-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.progress {
+    height: 9px;
+    background: #304638;
+    border-radius: 20px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 20px;
+}
+
+.notice, .error {
+    padding: 13px;
+    margin-top: 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.notice {
+    background: #3b3420;
+    color: #f4d995;
+}
+
+.error {
+    background: #472622;
+    color: #ffb6a8;
+}
+
+/* LISTS */
+
+.tips {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.tips li {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: #d1e1d5;
+    line-height: 1.6;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 430px;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 12px;
+}
+
+th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+td {
+    color: #d9e9dd;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+}
+
+/* ANALYTICS */
+
+.bar-row {
+    margin: 20px 0;
+}
+
+.bar-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.bar-track {
+    background: #293e30;
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-value {
+    background: var(--green);
+    height: 100%;
+    border-radius: 20px;
+}
+
+/* INFO CARDS */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.info-item {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 18px;
+}
+
+.info-item small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.info-item h3 {
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* SETTINGS */
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 15px;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+.footer {
+    color: #61796a;
+    text-align: center;
+    font-size: 11px;
+    padding: 25px 0;
+}
+
+/* MOBILE */
+
+.menu-toggle {
+    display: none;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media(max-width: 1050px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 19px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .topbar h2 {
+        font-size: 18px;
+    }
+
+    .hero {
+        padding: 24px;
+    }
+
+    .hero-decoration {
+        right: 10px;
+        font-size: 60px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .status {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">🌿</div>
+        <div>GreenGuard <span>AI</span></div>
+    </div>
+
+    <div class="nav-title">WORKSPACE</div>
+
+    <button class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">▦</span> Dashboard
+    </button>
+
+    <button class="nav-item" data-page="detection">
+        <span class="nav-icon">⌕</span> Plant Detection
+    </button>
+
+    <button class="nav-item" data-page="history">
+        <span class="nav-icon">◷</span> Scan History
+    </button>
+
+    <button class="nav-item" data-page="analytics">
+        <span class="nav-icon">▥</span> Analytics
+    </button>
+
+    <div class="nav-title">PLANT INTELLIGENCE</div>
+
+    <button class="nav-item" data-page="library">
+        <span class="nav-icon">✿</span> Disease Library
+    </button>
+
+    <button class="nav-item" data-page="health">
+        <span class="nav-icon">♧</span> Plant Health
+    </button>
+
+    <button class="nav-item" data-page="model">
+        <span class="nav-icon">◈</span> Model Information
+    </button>
+
+    <div class="nav-title">GENERAL</div>
+
+    <button class="nav-item" data-page="settings">
+        <span class="nav-icon">⚙</span> Settings
+    </button>
+
+    <button class="nav-item" data-page="about">
+        <span class="nav-icon">ⓘ</span> About Project
+    </button>
+
+    <div class="sidebar-bottom">
+        <small><span class="online-dot"></span> AI SYSTEM ONLINE</small>
+        <p style="font-size:11px;color:#91a99a;margin-top:10px">
+            GreenGuard AI v2.0
+        </p>
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+<header class="topbar">
+
+    <div style="display:flex;align-items:center;gap:12px">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div>
+            <h2 id="pageTitle">Plant Intelligence Dashboard</h2>
+            <p>AI-powered plant disease monitoring platform</p>
+        </div>
+    </div>
+
+    <div class="top-actions">
+        <div class="status">● SYSTEM ACTIVE</div>
+        <div class="profile">GG</div>
+    </div>
+
+</header>
+
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+    <div class="hero">
+        <div class="hero-label">PLANT INTELLIGENCE PLATFORM</div>
+
+        <h1>Welcome to GreenGuard AI 🌿</h1>
+
+        <p>
+            Intelligent plant disease detection powered by deep learning.
+            Analyze leaf images, explore disease classes and monitor
+            your plant scan records from one workspace.
+        </p>
+
+        <button class="hero-btn" onclick="showPage('detection')">
+            Start Plant Detection →
+        </button>
+
+        <div class="hero-decoration">🌱</div>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-icon">📸</div>
+            <small>Total Scans</small>
+            <h2 id="totalScans">0</h2>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🧠</div>
+            <small>Disease Classes</small>
+            <h2 class="green" id="classCount">10</h2>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">⚡</div>
+            <small>AI Engine</small>
+            <h2 class="green">Active</h2>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🌿</div>
+            <small>Healthy Predictions</small>
+            <h2 id="healthyScans">0</h2>
+        </div>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>🚀 Quick Plant Analysis</h3>
+            <p class="muted">
+                Upload a leaf image and get a prediction from your
+                trained CNN model.
+            </p>
+
+            <button class="primary-btn" onclick="showPage('detection')">
+                Open Detection Workspace
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>🛡 Platform Status</h3>
+
+            <ul class="tips">
+                <li>🟢 Flask server connected</li>
+                <li>🟢 CNN model loaded</li>
+                <li>🟢 Image upload enabled</li>
+                <li>🟢 Prediction API available</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h3>🕒 Recent Scans</h3>
+        <p class="muted">Your latest plant analysis records.</p>
+
+        <div class="table-wrap" style="margin-top:15px">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Plant / Disease</th>
+                        <th>Confidence</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="recentTable">
+                    <tr><td colspan="3" class="empty">
+                        No scans yet. Upload your first plant image.
+                    </td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- DETECTION -->
+
+<section class="page" id="detection">
+
+    <div class="section-heading">
+        <h1>🌿 Plant Disease Detection</h1>
+        <p>Upload a plant leaf image for CNN-based prediction.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>Upload Leaf Image</h3>
+
+            <p class="muted">
+                Use a clear image with a visible leaf.
+                Supported formats: JPG, JPEG, PNG and WEBP.
+            </p>
+
+            <form method="POST"
+                  enctype="multipart/form-data"
+                  id="uploadForm">
+
+                <div class="upload-area" id="dropArea">
+
+                    <div class="upload-icon">📷</div>
+
+                    <h3>Drag & Drop Your Image</h3>
+
+                    <p class="muted">
+                        Or select an image from your device
+                    </p>
+
+                    <label for="plant_image" class="choose-btn">
+                        Browse Image
+                    </label>
+
+                    <input
+                        type="file"
+                        id="plant_image"
+                        name="plant_image"
+                        class="file-input"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        required
+                    >
+
+                    <div class="file-name" id="fileName">
+                        No image selected
+                    </div>
+
+                    <img id="preview" class="preview"
+                         alt="Plant preview">
+
+                </div>
+
+                <button type="submit"
+                        class="primary-btn"
+                        id="submitBtn">
+                    🧠 Analyze with CNN Model
+                </button>
+
+            </form>
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            {% if image_url %}
+            <div class="result-card">
+
+                <h3>📸 Uploaded Image</h3>
+
+                <img class="result-image"
+                     src="{{ url_for('static', filename=image_url) }}"
+                     alt="Uploaded leaf">
+
+            </div>
+            {% endif %}
+
+        </div>
+
+        <div class="card">
+
+            <h3>How Detection Works</h3>
+
+            <ul class="tips">
+                <li>01 — Upload a clear plant leaf image.</li>
+                <li>02 — Image is resized to 160 × 160 pixels.</li>
+                <li>03 — CNN model processes image features.</li>
+                <li>04 — Model calculates class probabilities.</li>
+                <li>05 — Highest scoring class is displayed.</li>
+            </ul>
+
+        {% if verification %}
+        <div class="card verification-panel" style="margin-top:22px">
+
+            <h3>🛡️ AI Prediction Verification</h3>
+
+            <h4>{{ verification.status }}</h4>
+
+            <p>{{ verification.message }}</p>
+
+            <p>
+                Top 2 Difference:
+                <strong>{{ verification.top2_difference }}%</strong>
+            </p>
+
+            <p>{{ verification.disclaimer }}</p>
+
+        </div>
+        {% endif %}
+
+
+            <div class="notice">
+                Your model recognizes only its trained classes.
+                An unrelated image may still receive a prediction.
+                Always verify agricultural treatment decisions.
+            </div>
+
+        </div>
+
+    </div>
+
+    {% if prediction %}
+
+    <div class="card">
+
+        <h3>🤖 AI Prediction Result</h3>
+
+        {% if prediction.endswith('___healthy') %}
+
+        <span class="health-status">✓ Healthy Class Predicted</span>
+
+        {% else %}
+
+        <span class="health-status disease">⚠ Disease Class Predicted</span>
+
+        {% endif %}
+
+        <div class="prediction-name">
+            {{ prediction.replace('___', ' — ').replace('_', ' ') }}
+        </div>
+
+        <div class="confidence-label">
+            <span>Prediction Confidence</span>
+            <strong>{{ confidence }}%</strong>
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill"
+                 style="width:{{ confidence }}%">
+            </div>
+        </div>
+
+        {% if top_predictions %}
+        <h3 style="margin-top:25px">Top Predictions</h3>
+
+        {% for item in top_predictions %}
+        <div class="bar-row">
+            <div class="bar-info">
+                <span>{{ item.name.replace('___', ' - ').replace('_', ' ') }}</span>                <strong>{{ item.confidence }}%</strong>
+            </div>
+            <div class="bar-track">
+                <div class="bar-value"
+                     style="width:{{ item.confidence }}%">
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <div class="notice">
+            AI prediction is not a confirmed diagnosis. Confidence
+            represents the model's score, not guaranteed accuracy.
+            Confirm results before choosing any treatment.
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- HISTORY -->
+
+<section class="page" id="history">
+
+    <div class="section-heading">
+        <h1>🕒 Scan History</h1>
+        <p>Review previous CNN prediction records.</p>
+    </div>
+
+    <div class="card">
+
+        <h3>Previous Scans</h3>
+
+        <div class="table-wrap" style="margin-top:18px">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Prediction</th>
+                        <th>Confidence</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTable">
+                    <tr><td colspan="5" class="empty">
+                        Loading scan history...
+                    </td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ANALYTICS -->
+
+<section class="page" id="analytics">
+
+    <div class="section-heading">
+        <h1>📊 Analytics Dashboard</h1>
+        <p>Explore prediction distribution and scan statistics.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <small>Total Scans</small>
+            <h2 id="analyticsTotal">0</h2>
+        </div>
+
+        <div class="stat">
+            <small>Disease Categories Found</small>
+            <h2 id="diseaseCount">0</h2>
+        </div>
+
+        <div class="stat">
+            <small>Healthy Predictions</small>
+            <h2 id="analyticsHealthy">0</h2>
+        </div>
+
+        <div class="stat">
+            <small>Model Classes</small>
+            <h2 id="analyticsClasses">10</h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Prediction Distribution</h3>
+
+        <p class="muted">
+            Number of saved scans per predicted class.
+        </p>
+
+        <div id="analyticsBars">
+            <p class="empty">No analytics data available yet.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DISEASE LIBRARY -->
+
+<section class="page" id="library">
+
+    <div class="section-heading">
+        <h1>🌱 Disease Library</h1>
+        <p>Explore the disease and healthy classes recognized by your model.</p>
+    </div>
+
+    <div class="card">
+
+        <h3>Available Model Classes</h3>
+
+        <p class="muted">
+            These names are loaded directly from your class_names.json.
+        </p>
+
+        <div class="info-grid" id="diseaseList" style="margin-top:20px">
+            <p class="empty">Loading model classes...</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PLANT HEALTH -->
+
+<section class="page" id="health">
+
+    <div class="section-heading">
+        <h1>🌿 Plant Health Center</h1>
+        <p>General plant care guidance and healthy growing practices.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>☀ Sunlight</h3>
+            <p class="muted">
+                Provide suitable sunlight according to the plant species.
+                Avoid sudden exposure to intense sunlight.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>💧 Water Management</h3>
+            <p class="muted">
+                Check soil moisture before watering. Avoid both
+                waterlogging and excessive dryness.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🍃 Leaf Monitoring</h3>
+            <p class="muted">
+                Regularly inspect leaves for unusual spots,
+                discoloration or changes in growth.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🌱 Soil Quality</h3>
+            <p class="muted">
+                Use suitable soil and ensure proper drainage
+                for healthy root development.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🧹 Garden Hygiene</h3>
+            <p class="muted">
+                Remove fallen plant debris and keep growing
+                areas clean.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🔍 Early Monitoring</h3>
+            <p class="muted">
+                Monitor plant changes regularly. Verify suspected
+                diseases before applying treatments.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MODEL INFORMATION -->
+
+<section class="page" id="model">
+
+    <div class="section-heading">
+        <h1>🧠 Model Information</h1>
+        <p>Technical information about the trained CNN model.</p>
+    </div>
+
+    <div class="card">
+
+        <h3>GreenGuard CNN Architecture</h3>
+
+        <p class="muted">
+            Image classification system built using TensorFlow
+            and Keras.
+        </p>
+
+        <div class="info-grid" style="margin-top:22px">
+
+            <div class="info-item">
+                <small>Model Name</small>
+                <h3 id="modelName">GreenGuard CNN</h3>
+            </div>
+
+            <div class="info-item">
+                <small>Architecture</small>
+                <h3 id="architecture">CNN</h3>
+            </div>
+
+            <div class="info-item">
+                <small>Input Image Size</small>
+                <h3 id="inputSize">160 × 160</h3>
+            </div>
+
+            <div class="info-item">
+                <small>Framework</small>
+                <h3 id="framework">TensorFlow / Keras</h3>
+            </div>
+
+            <div class="info-item">
+                <small>Total Classes</small>
+                <h3 id="modelClasses">10</h3>
+            </div>
+
+            <div class="info-item">
+                <small>Model File</small>
+                <h3>best_model.keras</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+
+    <div class="section-heading">
+        <h1>⚙ Settings</h1>
+        <p>Dashboard preferences.</p>
+    </div>
+
+    <div class="card">
+
+        <h3>Application Settings</h3>
+
+        <div class="setting-row">
+            <div>
+                <strong>Dashboard Theme</strong>
+                <p class="muted">Premium dark green interface</p>
+            </div>
+            <span class="health-status">Dark</span>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Maximum Upload Size</strong>
+                <p class="muted">Maximum supported image size</p>
+            </div>
+            <strong>5 MB</strong>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Supported Formats</strong>
+                <p class="muted">JPG, JPEG, PNG, WEBP</p>
+            </div>
+            <strong>4 Formats</strong>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Image Input Size</strong>
+                <p class="muted">CNN preprocessing size</p>
+            </div>
+            <strong>160 × 160</strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="page" id="about">
+
+    <div class="section-heading">
+        <h1>ⓘ About GreenGuard AI</h1>
+        <p>Project overview and technology information.</p>
+    </div>
+
+    <div class="card">
+
+        <div style="font-size:45px;margin-bottom:15px">🌿</div>
+
+        <h2>GreenGuard AI</h2>
+
+        <p class="muted" style="margin-top:15px">
+            GreenGuard AI is an AI-powered plant disease classification
+            project designed to analyze plant leaf images using a
+            Convolutional Neural Network.
+        </p>
+
+        <h3 style="margin-top:25px">Technology Stack</h3>
+
+        <div class="info-grid" style="margin-top:15px">
+
+            <div class="info-item">
+                <small>Backend</small>
+                <h3>Python Flask</h3>
+            </div>
+
+            <div class="info-item">
+                <small>Deep Learning</small>
+                <h3>TensorFlow / Keras</h3>
+            </div>
+
+            <div class="info-item">
+                <small>Image Processing</small>
+                <h3>NumPy / Pillow</h3>
+            </div>
+
+            <div class="info-item">
+                <small>Frontend</small>
+                <h3>HTML / CSS / JavaScript</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer class="footer">
+    GreenGuard AI · Plant Health Intelligence · CNN Research Project
+</footer>
+
+</main>
+</div>
+
+
+<script>
+
+// ====================================
+// NAVIGATION
+// ====================================
+
+const navItems = document.querySelectorAll(".nav-item");
+
+const pageTitles = {
+    dashboard: "Plant Intelligence Dashboard",
+    detection: "Plant Disease Detection",
+    history: "Scan History",
+    analytics: "Analytics",
+    library: "Disease Library",
+    health: "Plant Health Center",
+    model: "Model Information",
+    settings: "Application Settings",
+    about: "About GreenGuard AI"
+};
+
+function showPage(pageName) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageName).classList.add("active");
+
+    navItems.forEach(item => {
+        item.classList.toggle(
+            "active",
+            item.dataset.page === pageName
+        );
+    });
+
+    document.getElementById("pageTitle").textContent =
+        pageTitles[pageName];
+
+    document.getElementById("sidebar").classList.remove("open");
+
+    if (pageName === "history") loadHistory();
+    if (pageName === "analytics") loadAnalytics();
+    if (pageName === "library" || pageName === "model") loadModelInfo();
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+navItems.forEach(item => {
+    item.addEventListener("click", () => {
+        showPage(item.dataset.page);
+    });
+});
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("open");
+});
+
+
+// ====================================
+// IMAGE PREVIEW
+// ====================================
+
+const input = document.getElementById("plant_image");
+const preview = document.getElementById("preview");
+const fileName = document.getElementById("fileName");
+const dropArea = document.getElementById("dropArea");
+
+let currentPreviewURL = null;
+
+function displayImage(file) {
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please select JPG, PNG or WEBP.");
+        input.value = "";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert("Image must be smaller than 5 MB.");
+        input.value = "";
+        return;
+    }
+
+    if (currentPreviewURL) {
+        URL.revokeObjectURL(currentPreviewURL);
+    }
+
+    currentPreviewURL = URL.createObjectURL(file);
+
+    preview.src = currentPreviewURL;
+    preview.style.display = "block";
+
+    fileName.textContent = "Selected: " + file.name;
+}
+
+input.addEventListener("change", () => {
+    displayImage(input.files[0]);
+});
+
+dropArea.addEventListener("dragover", event => {
+    event.preventDefault();
+    dropArea.classList.add("dragover");
+});
+
+dropArea.addEventListener("dragleave", () => {
+    dropArea.classList.remove("dragover");
+});
+
+dropArea.addEventListener("drop", event => {
+    event.preventDefault();
+    dropArea.classList.remove("dragover");
+
+    const file = event.dataTransfer.files[0];
+
+    if (!file) return;
+
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    input.files = transfer.files;
+
+    displayImage(file);
+});
+
+
+// ====================================
+// SUBMIT BUTTON
+// ====================================
+
+document.getElementById("uploadForm").addEventListener("submit", event => {
+
+    const file = input.files[0];
+
+    if (!file) {
+        event.preventDefault();
+        alert("Please select an image first.");
+        return;
+    }
+
+    const button = document.getElementById("submitBtn");
+
+    button.disabled = true;
+    button.textContent = "Analyzing with CNN...";
+});
+
+
+// ====================================
+// SAFE TEXT RENDERING
+// ====================================
+
+function safeText(value) {
+    const element = document.createElement("span");
+    element.textContent = String(value ?? "");
+    return element.innerHTML;
+}
+
+function formatDisease(value) {
+    return safeText(value)
+        .replaceAll("___", " — ")
+        .replaceAll("_", " ");
+}
+
+
+// ====================================
+// HISTORY API
+// ====================================
+
+async function loadHistory() {
+
+    const table = document.getElementById("historyTable");
+    const recent = document.getElementById("recentTable");
+
+    try {
+
+        const response = await fetch("/api/history");
+
+        if (!response.ok) throw new Error("History unavailable");
+
+        const data = await response.json();
+        const history = data.history || [];
+
+        document.getElementById("totalScans").textContent =
+            data.total_scans;
+
+        if (!history.length) {
+
+            table.innerHTML =
+                '<tr><td colspan="5" class="empty">No scans available yet.</td></tr>';
+
+            recent.innerHTML =
+                '<tr><td colspan="3" class="empty">No scans yet.</td></tr>';
+
+            return;
+        }
+
+        table.innerHTML = history.map(item => `
+            <tr>
+                <td>🌿 ${safeText(item.filename)}</td>
+                <td>${formatDisease(item.prediction)}</td>
+                <td>${safeText(item.confidence)}%</td>
+                <td>${safeText(item.date)}</td>
+                <td>${safeText(item.time)}</td>
+            </tr>
+        `).join("");
+
+        recent.innerHTML = history.slice(0, 5).map(item => `
+            <tr>
+                <td>${formatDisease(item.prediction)}</td>
+                <td>${safeText(item.confidence)}%</td>
+                <td>${safeText(item.date)}</td>
+            </tr>
+        `).join("");
+
+    } catch (error) {
+        table.innerHTML =
+            '<tr><td colspan="5" class="empty">Unable to load history.</td></tr>';
+    }
+}
+
+
+// ====================================
+// ANALYTICS API
+// ====================================
+
+async function loadAnalytics() {
+
+    try {
+
+        const response = await fetch("/api/analytics");
+
+        if (!response.ok) throw new Error("Analytics unavailable");
+
+        const data = await response.json();
+
+        const counts = data.disease_counts || {};
+        const entries = Object.entries(counts);
+
+        const total = data.total_scans || 0;
+
+        document.getElementById("analyticsTotal").textContent = total;
+        document.getElementById("analyticsHealthy").textContent =
+            data.healthy_scans || 0;
+
+        document.getElementById("diseaseCount").textContent =
+            entries.filter(([name]) => !name.endsWith("___healthy")).length;
+
+        const container = document.getElementById("analyticsBars");
+
+        if (!entries.length) {
+            container.innerHTML =
+                '<p class="empty">Upload plant images to generate analytics.</p>';
+            return;
+        }
+
+        container.innerHTML = entries
+            .sort((a, b) => b[1] - a[1])
+            .map(([name, count]) => {
+
+                const percentage = total ? (count / total) * 100 : 0;
+
+                return `
+                    <div class="bar-row">
+                        <div class="bar-info">
+                            <span>${formatDisease(name)}</span>
+                            <strong>${count}</strong>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-value"
+                                 style="width:${percentage}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+    } catch (error) {
+
+        document.getElementById("analyticsBars").innerHTML =
+            '<p class="empty">Unable to load analytics.</p>';
+    }
+}
+
+
+// ====================================
+// MODEL INFORMATION API
+// ====================================
+
+async function loadModelInfo() {
+
+    try {
+
+        const response = await fetch("/api/model-info");
+
+        if (!response.ok) throw new Error("Model information unavailable");
+
+        const data = await response.json();
+
+        document.getElementById("modelName").textContent =
+            data.model_name;
+
+        document.getElementById("architecture").textContent =
+            data.architecture;
+
+        document.getElementById("inputSize").textContent =
+            data.input_size;
+
+        document.getElementById("framework").textContent =
+            data.framework;
+
+        document.getElementById("modelClasses").textContent =
+            data.total_classes;
+
+        document.getElementById("classCount").textContent =
+            data.total_classes;
+
+        document.getElementById("analyticsClasses").textContent =
+            data.total_classes;
+
+        const container = document.getElementById("diseaseList");
+
+        container.innerHTML = (data.classes || []).map((name, index) => `
+            <div class="info-item">
+                <small>CLASS ${index + 1}</small>
+                <h3>${formatDisease(name)}</h3>
+            </div>
+        `).join("");
+
+    } catch (error) {
+
+        document.getElementById("diseaseList").innerHTML =
+            '<p class="empty">Unable to load disease classes.</p>';
+    }
+}
+
+
+// ====================================
+// INITIAL LOAD
+// ====================================
+
+loadHistory();
+loadModelInfo();
+
+</script>
+
+</body>
+</html>
