@@ -1,9 +1,13 @@
-
+﻿
 
 import json
 import uuid
 import numpy as np
-import tensorflow as tf
+import os
+
+os.environ["TF_NUM_INTRAOP_THREADS"] = "1"
+os.environ["TF_NUM_INTEROP_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
 
 from datetime import datetime
 from pathlib import Path
@@ -51,10 +55,28 @@ def save_prediction_history(history):
     temp_file.replace(HISTORY_FILE)
 
 
-# LOAD CNN MODEL
-model = tf.keras.models.load_model(
-    MODEL_DIR / "best_model.keras"
-)
+# LOAD CNN MODEL WHEN FIRST PREDICTION IS REQUESTED
+model = None
+
+def get_model():
+    global model
+
+    if model is None:
+        import tensorflow as tf
+
+        tf.config.threading.set_intra_op_parallelism_threads(1)
+        tf.config.threading.set_inter_op_parallelism_threads(1)
+
+        app.logger.info("Loading GreenGuard CNN model...")
+
+        model = tf.keras.models.load_model(
+            MODEL_DIR / "best_model.keras"
+        )
+
+        app.logger.info("GreenGuard CNN model loaded.")
+
+    return model
+
 
 with open(MODEL_DIR / "class_names.json", encoding="utf-8") as f:
     class_names = json.load(f)
@@ -114,7 +136,7 @@ def predict_disease(image_path):
     image_array = np.array(image, dtype=np.float32) / 255.0
     image_array = np.expand_dims(image_array, axis=0)
 
-    predictions = model.predict(image_array, verbose=0)[0]
+    predictions = get_model().predict(image_array, verbose=0)[0]
 
     top_indices = np.argsort(predictions)[::-1][:3]
 
